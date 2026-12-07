@@ -1,5 +1,5 @@
 const root = (req, res) => {
-  res.send('Hello World');
+  res.render('index/index', { title: 'F_Drive' });
 };
 
 export { root };
