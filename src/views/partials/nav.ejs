@@ -1,0 +1,14 @@
+<% if (locals.linkData) { %>
+    <nav>
+        <div class="navLeft">
+            <p>F Drive</p>
+        </div>
+        <div class="navRight">
+            <% linkData.forEach(link=>{ %>
+                <a href="<%= link.href %>">
+                    <span><%= link.name %></span>
+                </a>
+            <% }) %>
+        </div>
+    </nav>
+<% } %>
