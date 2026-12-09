@@ -6,6 +6,9 @@ const authRouter = Router();
 
 import * as auth from '../controllers/authController.js';
 
-authRouter.get('/register', auth.register);
+//Render registration form
+authRouter.get('/register', auth.get_register);
 
+//Render log in form
+authRouter.get('/logIn', auth.get_log);
 export default authRouter;

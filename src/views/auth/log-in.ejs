@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/globals.css">
+    <title><%= title %></title>
+</head>
+<body>
+    <header>
+        <%- include('../partials/nav',{linkData:links}) %>
+    </header>
+    <div class="main">
+        <div class="signIn">
+            <form action="">
+                <label for="email">email:</label>
+                <input type="email" name="email" id="email">
+                <label for="pass">Password:</label>
+                <input type="password" name="pass" id="pass">
+                <button type="submit">Log In</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
