@@ -2,11 +2,11 @@ const links = [
   { name: 'Home', href: '/' },
   {
     name: 'Register',
-    href: '/register',
+    href: '/auth/register',
   },
   {
     name: 'Log In',
-    href: '/logIn',
+    href: '/auth/logIn',
   },
 ];
 

@@ -16,3 +16,6 @@ nav {
   display: flex;
   gap: 2rem;
 }
+.main {
+  padding: 3rem 1.6rem;
+}
