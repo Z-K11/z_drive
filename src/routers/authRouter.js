@@ -11,4 +11,7 @@ authRouter.get('/register', auth.get_register);
 
 //Render log in form
 authRouter.get('/logIn', auth.get_log);
+
+//register new user
+authRouter.post('/register', auth.post_reg);
 export default authRouter;

@@ -18,4 +18,9 @@ nav {
 }
 .main {
   padding: 3rem 1.6rem;
+  font-size: 1.6rem;
+}
+.errors li {
+  margin: 0.5rem 0;
+  font-size: 1.2rem;
 }
