@@ -5,17 +5,17 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "./generated/prisma"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-model user{
+model User{
   id Int @id @default(autoincrement())
-  email String 
+  email String @unique
   f_name String
   l_name String?
-  pass String
+  password String
 }
