@@ -12,6 +12,7 @@ const validateRegistration = [
     .withMessage(`First Name ${lengthError}`),
   body('l_name')
     .trim()
+    .optional({ values: 'falsy' })
     .isAlpha()
     .withMessage(`Last Name ${alphaError}`)
     .isLength({ min: 3, max: 10 })

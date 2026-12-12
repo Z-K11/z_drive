@@ -1,4 +1,4 @@
-import { PrismaClient } from '../../prisma/generated/prisma/client.js';
+import { PrismaClient } from '../../generated/prisma/client.js';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { loadEnvFile } from 'node:process';
 import path from 'node:path';
