@@ -7,12 +7,16 @@ import passport from '../config/passport.js';
 
 // get user registration form
 const get_register = (req, res) => {
-  res.render('auth/register', { title: 'Sign-Up', links: links });
+  if (!req.isAuthenticated())
+    return res.render('auth/register', { title: 'Sign-Up', links: links });
+  return res.redirect('/');
 };
 
 // get sign-in form
 const get_log = (req, res) => {
-  res.render('auth/log-in', { title: 'Sign In', links: links });
+  if (!req.isAuthenticated())
+    return res.render('auth/log-in', { title: 'Sign In', links: links });
+  return res.redirect('/');
 };
 
 const post_reg = [
@@ -69,6 +73,7 @@ const post_log = [
   }),
 ];
 
+// response to a failed log in attempt
 const failed = (req, res) => {
   res.render('auth/log-in', {
     title: 'failed',
@@ -76,4 +81,12 @@ const failed = (req, res) => {
     error: [{ msg: 'Incorrect password!' }],
   });
 };
-export { get_register, get_log, post_reg, post_log, failed };
+
+// log out request
+const logOut = (req, res, next) => {
+  req.logout((err) => {
+    if (err) next(err);
+  });
+  res.redirect('/');
+};
+export { get_register, get_log, post_reg, post_log, failed, logOut };

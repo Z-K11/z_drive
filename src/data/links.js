@@ -8,6 +8,10 @@ const links = [
     name: 'Log In',
     href: '/auth/logIn',
   },
+  {
+    name: 'Log Out',
+    href: '/auth/log-out',
+  },
 ];
 
 export default links;

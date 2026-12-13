@@ -15,9 +15,12 @@ authRouter.get('/logIn', auth.get_log);
 //register new user
 authRouter.post('/register', auth.post_reg);
 
-// process sign in request
+//process sign in request
 authRouter.post('/logIn', auth.post_log);
 
 //handle failed sign in attempt
 authRouter.get('/failed', auth.failed);
+
+//handle log out request
+authRouter.get('/log-out', auth.logOut);
 export default authRouter;
