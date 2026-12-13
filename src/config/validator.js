@@ -35,11 +35,11 @@ const validateRegistration = [
 ];
 
 const validateLogin = [
-  body('email')
+  body('username')
     .trim()
     .isEmail()
     .withMessage(`Email should follow the syntax address@something.com`),
-  body('pass')
+  body('password')
     .custom((value) => {
       if (value.length < 8) return Promise.reject('Password is too short');
       else return Promise.resolve();

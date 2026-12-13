@@ -17,4 +17,18 @@ const createUser = async ({ email, password, f_name, l_name }) => {
   };
 };
 
-export { createUser };
+const getUser = async (username) => {
+  const user = await prisma.user.findFirst({
+    where: { email: username },
+  });
+  return user;
+};
+
+const getById = async (userId) => {
+  const user = await prisma.user.findFirst({
+    where: { id: userId },
+  });
+  return user;
+};
+
+export { createUser, getUser, getById };

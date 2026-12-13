@@ -1,9 +1,10 @@
 import express from 'express';
 import { loadEnvFile } from 'node:process';
 import path from 'node:path';
-import prisma from './config/prisma.js';
+import { prisma } from './config/prisma.js';
 import session from 'express-session';
 import { PrismaSessionStore } from '@quixo3/prisma-session-store';
+import passport from './config/passport.js';
 
 // load routers
 import indexRouter from './routers/indexRouter.js';
@@ -24,6 +25,7 @@ app.use(express.static(path.join(import.meta.dirname, 'public')));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// set up prisma session store
 app.use(
   session({
     cookie: {
@@ -39,6 +41,10 @@ app.use(
     }),
   })
 );
+
+// initialize passport
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.use('/', indexRouter);
 

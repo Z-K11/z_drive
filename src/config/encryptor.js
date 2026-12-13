@@ -5,7 +5,7 @@ const encryptedPass = async (pass) => {
   return hash;
 };
 
-const verifyHash = async (hash, pass) => {
+const verifyHash = async (pass, hash) => {
   const password_ok = await bcrypt.compare(pass, hash);
   return password_ok;
 };
