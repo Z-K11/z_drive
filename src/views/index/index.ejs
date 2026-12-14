@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="/globals.css">
     <link rel="stylesheet" href="/index.css">
     <title><%= title %></title>
   </head>
@@ -14,7 +14,7 @@
     <div class="main">
       <% if (locals.allowUpload) { %>
         <div class="addField">
-        <a href="/files/upload">New +</a>
+        <a href="/drive/<%= currentFolder.id %>/upload">New +</a>
       </div>
       <% } %>
       <% if(locals.currentFolder) { %>
@@ -22,7 +22,7 @@
           <p><%= currentFolder.name %></p>
           <div class="children">
             <% currentFolder.children.forEach(sub=>{ %>
-              <a href="/folders/<%= sub.id %>">
+              <a href="/drive/<%= sub.id %>/view">
                 <span><%= sub.name %></span>
               </a>
               <% }) %>

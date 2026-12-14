@@ -18,7 +18,7 @@ const postFolder = [
     const userId = req.user.id;
     const { folder } = matchedData(req);
     await query.createFolder({ parentId, userId, name: folder });
-    return res.redirect('/');
+    return res.redirect(`/drive/${req.params.folderId}/view`);
   },
 ];
 
