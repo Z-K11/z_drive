@@ -70,6 +70,7 @@ const post_log = [
   passport.authenticate('local', {
     successRedirect: '/',
     failureRedirect: '/auth/failed',
+    failureMessage: true,
   }),
 ];
 
@@ -78,7 +79,7 @@ const failed = (req, res) => {
   res.render('auth/log-in', {
     title: 'failed',
     links: links,
-    error: [{ msg: 'Incorrect password!' }],
+    error: [{ msg: req.session.messages }],
   });
 };
 
