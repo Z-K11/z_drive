@@ -55,4 +55,12 @@ const validateLogin = [
     ),
 ];
 
-export { validateRegistration, validateLogin };
+const validateFolder = [
+  body('folder')
+    .notEmpty()
+    .withMessage('Folder name cannot be empty')
+    .trim()
+    .isAlpha()
+    .withMessage('Folder name must only contain letters'),
+];
+export { validateRegistration, validateLogin, validateFolder };

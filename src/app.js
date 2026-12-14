@@ -9,6 +9,7 @@ import passport from './config/passport.js';
 // load routers
 import indexRouter from './routers/indexRouter.js';
 import authRouter from './routers/authRouter.js';
+import filesRouter from './routers/filesRouter.js';
 // load environment variables
 loadEnvFile(path.join(import.meta.dirname, '../.env'));
 // initialize express app
@@ -49,6 +50,8 @@ app.use(passport.session());
 app.use('/', indexRouter);
 
 app.use('/auth', authRouter);
+
+app.use('/drive', filesRouter);
 
 app.listen(process.env.PORT || 8080, (e) => {
   if (e) console.error(e);

@@ -17,6 +17,27 @@
         <a href="/files/upload">New +</a>
       </div>
       <% } %>
+      <% if(locals.currentFolder) { %>
+        <div class="currentFolder">
+          <p><%= currentFolder.name %></p>
+          <div class="children">
+            <% currentFolder.children.forEach(sub=>{ %>
+              <a href="/folders/<%= sub.id %>">
+                <span><%= sub.name %></span>
+              </a>
+              <% }) %>
+          </div>
+        </div>
+      <% } %>
+      <% if(locals.allowUpload){ %>
+      <div class="createNewFolder">
+        <form action="/drive/<%= currentFolder.id %>/create" method="post">
+          <label for="folder">Folder Name:</label>
+          <input type="text" name="folder" id="folder">
+          <button type="submit">Create Folder</button>
+        </form>
+      </div>
+      <% } %>
     </div>
   </body>
 </html>
