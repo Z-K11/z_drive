@@ -11,9 +11,13 @@
         <%- include('../partials/nav',{linkData:links}) %>
     </header>
     <div class="main">
+        <h1>Upload File</h1>
         <div class="uploadForm">
-            <form action="/files/submit" enctype="multipart/form-data" method="post">
+            <form action="/drive/<%= folderId %>/submit" 
+                enctype="multipart/form-data" method="post">
+                <label for="upload">Chose a file to upload</label>
                 <input type="file" name="upload" id="upload">
+                <button type="submit">Upload</button>
             </form>
         </div>
     </div>

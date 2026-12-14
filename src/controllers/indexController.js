@@ -8,7 +8,6 @@ const root = async (req, res) => {
   const where = req.params.folderId
     ? { id: Number(req.params.folderId), userId: req.user.id }
     : { parentId: null, userId: req.user.id };
-  console.log(where);
   if (!req.user) {
     return res.render('index/index', {
       title: 'F_Drive',

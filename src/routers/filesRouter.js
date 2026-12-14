@@ -4,10 +4,12 @@ import { root } from '../controllers/indexController.js';
 
 const filesRouter = Router();
 
-filesRouter.get('/upload', files.getUpload);
+filesRouter.get('/:folderId/upload', files.getUpload);
 
 filesRouter.post('/:folderId/create', files.postFolder);
 
 filesRouter.get('/:folderId/view', root);
+
+filesRouter.post('/:folderId/submit', files.postUpload);
 
 export default filesRouter;

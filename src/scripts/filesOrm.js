@@ -13,4 +13,10 @@ const createFolder = async (data) => {
     data,
   });
 };
-export { getCurrent, createFolder };
+
+const saveFile = async (data) => {
+  const file = await prisma.file.create({
+    data,
+  });
+};
+export { getCurrent, createFolder, saveFile };

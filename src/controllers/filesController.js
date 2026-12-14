@@ -2,9 +2,17 @@ import links from '../data/links.js';
 import { validateFolder } from '../config/validator.js';
 import * as query from '../scripts/filesOrm.js';
 import { validationResult, matchedData } from 'express-validator';
+import multer from 'multer';
+import path from 'node:path';
+const dest = path.join(import.meta.dirname, '../../uploads');
+const destination = multer({ dest });
 
 const getUpload = (req, res) => {
-  res.render('files/upload', { title: 'Upload', links });
+  res.render('files/upload', {
+    title: 'Upload',
+    links,
+    folderId: req.params.folderId,
+  });
 };
 
 const postFolder = [
@@ -22,4 +30,19 @@ const postFolder = [
   },
 ];
 
-export { getUpload, postFolder };
+const postUpload = [
+  destination.single('upload'),
+  async (req, res) => {
+    const data = {
+      name: req.file.originalname,
+      size: req.file.size,
+      mimeType: req.file.mimetype,
+      url: req.file.path,
+      folderId: Number(req.params.folderId),
+      userId: req.user.id,
+    };
+    await query.saveFile(data);
+    res.redirect(`/drive/${Number(req.params.folderId)}/view`);
+  },
+];
+export { getUpload, postFolder, postUpload };
