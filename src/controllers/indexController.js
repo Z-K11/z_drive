@@ -2,7 +2,9 @@ import links from '../data/links.js';
 // import links for navbar
 
 const root = (req, res) => {
-  res.render('index/index', { title: 'F_Drive', links: links });
+  let allowUpload;
+  req.isAuthenticated() ? (allowUpload = true) : (allowUpload = false);
+  res.render('index/index', { title: 'F_Drive', links: links, allowUpload });
 };
 
 export { root };

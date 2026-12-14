@@ -4,12 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="globals.css">
+    <link rel="stylesheet" href="/index.css">
     <title><%= title %></title>
   </head>
   <body>
     <header>
         <%- include('../partials/nav',{linkData:links}) %>
     </header>
-    <h1>Hello World</h1>
+    <div class="main">
+      <% if (locals.allowUpload) { %>
+        <div class="addField">
+        <a href="/files/upload">New +</a>
+      </div>
+      <% } %>
+    </div>
   </body>
 </html>
