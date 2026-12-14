@@ -41,3 +41,11 @@ input {
   flex-direction: column;
   gap: 1rem;
 }
+.file p {
+  font-size: 1.6rem;
+  font-weight: normal;
+}
+.file form {
+  display: flex;
+  justify-content: space-between;
+}

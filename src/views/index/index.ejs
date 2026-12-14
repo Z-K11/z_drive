@@ -27,6 +27,16 @@
               </a>
               <% }) %>
           </div>
+          <div class="files">
+            <% currentFolder.files.forEach(file=>{ %>
+              <div class="file">
+                <form action="/drive/<%= file.id %>/download" method="post">
+                  <p><%= file.name %></p>
+                  <button class="download" type="submit">Download</button>
+                </form>
+              </div>
+            <% }) %>
+          </div>
         </div>
       <% } %>
       <% if(locals.allowUpload){ %>

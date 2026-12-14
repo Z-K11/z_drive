@@ -12,4 +12,5 @@ filesRouter.get('/:folderId/view', root);
 
 filesRouter.post('/:folderId/submit', files.postUpload);
 
+filesRouter.post('/:fileId/download', files.download);
 export default filesRouter;

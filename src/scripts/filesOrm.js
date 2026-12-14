@@ -19,4 +19,11 @@ const saveFile = async (data) => {
     data,
   });
 };
-export { getCurrent, createFolder, saveFile };
+
+const getFile = async (fileId) => {
+  const file = await prisma.file.findFirst({
+    where: { id: fileId },
+  });
+  return file;
+};
+export { getCurrent, createFolder, saveFile, getFile };

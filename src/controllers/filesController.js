@@ -45,4 +45,11 @@ const postUpload = [
     res.redirect(`/drive/${Number(req.params.folderId)}/view`);
   },
 ];
-export { getUpload, postFolder, postUpload };
+
+const download = async (req, res) => {
+  const fileId = Number(req.params.fileId);
+  const fileData = await query.getFile(fileId);
+  res.download(fileData.url, fileData.name);
+};
+
+export { getUpload, postFolder, postUpload, download };
