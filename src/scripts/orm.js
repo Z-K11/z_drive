@@ -7,6 +7,11 @@ const createUser = async ({ email, password, f_name, l_name }) => {
       password,
       f_name,
       l_name: l_name || null,
+      folders: {
+        create: {
+          name: 'root',
+        },
+      },
     },
   });
   if (user) {
