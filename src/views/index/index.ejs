@@ -22,9 +22,12 @@
           <p><%= currentFolder.name %></p>
           <div class="children">
             <% currentFolder.children.forEach(sub=>{ %>
-              <a href="/drive/<%= sub.id %>/view">
-                <span><%= sub.name %></span>
-              </a>
+              <form action="/drive/<%= sub.id %>/delete" class="folderDeletion" method="post">
+                <a href="/drive/<%= sub.id %>/view">
+                  <span><%= sub.name %></span>
+                </a>
+                <button type="submit">Delete</button>
+              </form>
               <% }) %>
           </div>
           <div class="files">
