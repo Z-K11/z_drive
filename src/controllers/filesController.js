@@ -4,6 +4,8 @@ import * as query from '../scripts/filesOrm.js';
 import { validationResult, matchedData } from 'express-validator';
 import multer from 'multer';
 import path from 'node:path';
+import fs from 'node:fs/promises';
+
 const dest = path.join(import.meta.dirname, '../../uploads');
 const destination = multer({ dest });
 
@@ -52,4 +54,26 @@ const download = async (req, res) => {
   res.download(fileData.url, fileData.name);
 };
 
-export { getUpload, postFolder, postUpload, download };
+const deleteFolder = async (req, res) => {
+  const rootFolder = Number(req.params.folderId);
+  try {
+    const children = await query.getAllChildrenIds(rootFolder, req.user.id);
+    const files = await query.findChildUrls(children, req.user.id);
+    const deleted = await query.deleteFolders(rootFolder, req.user.id);
+
+    await Promise.all(
+      files.map((f) =>
+        fs.unlink(f.url).catch((err) => {
+          if (err.code !== 'ENOENT') throw err;
+        })
+      )
+    );
+    return res.redirect(`/drive/${deleted.parentId}/view`);
+  } catch (err) {
+    if (err.code === 'P2025') {
+      return res.status(404).send('Folder Not Found');
+    }
+  }
+};
+
+export { getUpload, postFolder, postUpload, download, deleteFolder };

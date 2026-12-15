@@ -26,4 +26,41 @@ const getFile = async (fileId) => {
   });
   return file;
 };
-export { getCurrent, createFolder, saveFile, getFile };
+
+const getAllChildrenIds = async (root, user) => {
+  const ids = [root];
+  let next = [root];
+  while (next.length) {
+    const children = await prisma.folder.findMany({
+      where: { parentId: { in: next }, userId: user },
+      select: { id: true },
+    });
+    next = children.map((c) => c.id);
+    ids.push(...next);
+  }
+  return ids;
+};
+
+const findChildUrls = async (folderIds, user) => {
+  const files = await prisma.file.findMany({
+    where: { folderId: { in: folderIds }, userId: user },
+    select: { url: true },
+  });
+  return files;
+};
+
+const deleteFolders = async (id, userId) => {
+  const deleted = await prisma.folder.delete({
+    where: { id, userId, parentId: { not: null } },
+  });
+  return deleted;
+};
+export {
+  getCurrent,
+  createFolder,
+  saveFile,
+  getFile,
+  getAllChildrenIds,
+  findChildUrls,
+  deleteFolders,
+};
