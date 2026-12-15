@@ -76,4 +76,17 @@ const deleteFolder = async (req, res) => {
   }
 };
 
-export { getUpload, postFolder, postUpload, download, deleteFolder };
+const deleteFile = async (req, res) => {
+  const fileId = Number(req.params.fileId);
+  const deleted = await query.deleteFile(fileId);
+  res.redirect(`/drive/${deleted.folderId}/view`);
+};
+
+export {
+  getUpload,
+  postFolder,
+  postUpload,
+  download,
+  deleteFolder,
+  deleteFile,
+};

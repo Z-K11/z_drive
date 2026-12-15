@@ -47,9 +47,16 @@ app.use(
 app.use(passport.initialize());
 app.use(passport.session());
 
+const checkAuth = (req, res, next) => {
+  if (!req.isAuthenticated()) return res.redirect('/auth/login');
+  next();
+};
+
 app.use('/', indexRouter);
 
 app.use('/auth', authRouter);
+
+app.use(checkAuth);
 
 app.use('/drive', filesRouter);
 

@@ -55,6 +55,14 @@ const deleteFolders = async (id, userId) => {
   });
   return deleted;
 };
+
+const deleteFile = async (fileId, userId) => {
+  const deleted = await prisma.file.delete({
+    where: { id: fileId, userId },
+  });
+  return deleted;
+};
+
 export {
   getCurrent,
   createFolder,
@@ -63,4 +71,5 @@ export {
   getAllChildrenIds,
   findChildUrls,
   deleteFolders,
+  deleteFile,
 };

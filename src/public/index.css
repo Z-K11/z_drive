@@ -45,8 +45,12 @@ input {
   font-size: 1.6rem;
   font-weight: normal;
 }
-.file form,
+.file,
 .folderDeletion {
   display: flex;
   justify-content: space-between;
+}
+.fileActions {
+  display: flex;
+  gap: 2rem;
 }

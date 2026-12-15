@@ -33,10 +33,15 @@
           <div class="files">
             <% currentFolder.files.forEach(file=>{ %>
               <div class="file">
-                <form action="/drive/<%= file.id %>/download" method="post">
                   <p><%= file.name %></p>
-                  <button class="download" type="submit">Download</button>
-                </form>
+                <div class="fileActions">
+                  <form action="/drive/<%= file.id %>/download" method="post">
+                    <button class="download" type="submit">Download</button>
+                  </form>
+                  <form action="/drive/<%= file.id %>/delete_f" method="post">
+                    <button type="submit">Delete</button>
+                  </form>
+                </div>
               </div>
             <% }) %>
           </div>

@@ -15,4 +15,6 @@ filesRouter.post('/:folderId/submit', files.postUpload);
 filesRouter.post('/:fileId/download', files.download);
 
 filesRouter.post('/:folderId/delete', files.deleteFolder);
+
+filesRouter.post('/:fileId/delete_f', files.deleteFile);
 export default filesRouter;
