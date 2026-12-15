@@ -12,7 +12,7 @@ filesRouter.get('/:folderId/view', root);
 
 filesRouter.post('/:folderId/submit', files.postUpload);
 
-filesRouter.post('/:fileId/download', files.download);
+filesRouter.get('/:fileId/download', files.download);
 
 filesRouter.post('/:folderId/delete', files.deleteFolder);
 
@@ -22,6 +22,6 @@ filesRouter.get('/:fileId/update', files.getUpdate);
 
 filesRouter.post('/:fileId/update', files.nameUpdate);
 
-filesRouter.post('/:fileId/details', files.details);
+filesRouter.get('/:fileId/details', files.details);
 
 export default filesRouter;

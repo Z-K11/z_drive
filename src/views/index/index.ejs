@@ -42,12 +42,12 @@
               <div class="file">
                   <p><%= file.name %></p>
                 <div class="fileActions">
-                  <form action="/drive/<%= file.id %>/download" method="post">
-                    <button class="download" type="submit">Download</button>
-                  </form>
-                  <form action="/drive/<%= file.id %>/details" method="post">
-                    <button type="submit">Show Details</button>
-                  </form>
+                  <a href="/drive/<%= file.id %>/download">
+                    <span>Download</span>
+                  </a>
+                  <a href="/drive/<%= file.id %>/details">
+                    <span>Show Details</span>
+                  </a>
                   <form action="/drive/<%= file.id %>/delete_f" method="post">
                     <button type="submit">Delete</button>
                   </form>
