@@ -73,6 +73,19 @@ const updateFolder = async (data) => {
   return updatedFolder;
 };
 
+const getDetails = async ({ id, userId }) => {
+  const details = await prisma.file.findFirst({
+    where: { id, userId },
+    select: {
+      name: true,
+      size: true,
+      createAt: true,
+      user: { select: { f_name: true, l_name: true } },
+    },
+  });
+  return details;
+};
+
 export {
   getCurrent,
   createFolder,
@@ -83,4 +96,5 @@ export {
   deleteFolders,
   deleteFile,
   updateFolder,
+  getDetails,
 };

@@ -108,6 +108,12 @@ const nameUpdate = [
   },
 ];
 
+const details = async (req, res) => {
+  const id = Number(req.params.fileId);
+  const details = await query.getDetails({ id, userId: req.user.id });
+  res.render('details/details', { title: 'Details', links, details });
+};
+
 export {
   getUpload,
   postFolder,
@@ -117,4 +123,5 @@ export {
   deleteFile,
   getUpdate,
   nameUpdate,
+  details,
 };

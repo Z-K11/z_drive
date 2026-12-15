@@ -22,4 +22,6 @@ filesRouter.get('/:fileId/update', files.getUpdate);
 
 filesRouter.post('/:fileId/update', files.nameUpdate);
 
+filesRouter.post('/:fileId/details', files.details);
+
 export default filesRouter;

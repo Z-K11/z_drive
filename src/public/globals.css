@@ -24,3 +24,11 @@ nav {
   margin: 0.5rem 0;
   font-size: 1.2rem;
 }
+.det {
+  display: flex;
+  gap: 2rem;
+}
+
+.det p:first-child {
+  font-weight: bolder;
+}

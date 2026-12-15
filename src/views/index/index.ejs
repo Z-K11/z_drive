@@ -45,6 +45,9 @@
                   <form action="/drive/<%= file.id %>/download" method="post">
                     <button class="download" type="submit">Download</button>
                   </form>
+                  <form action="/drive/<%= file.id %>/details" method="post">
+                    <button type="submit">Show Details</button>
+                  </form>
                   <form action="/drive/<%= file.id %>/delete_f" method="post">
                     <button type="submit">Delete</button>
                   </form>
