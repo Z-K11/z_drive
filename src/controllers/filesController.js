@@ -82,6 +82,32 @@ const deleteFile = async (req, res) => {
   res.redirect(`/drive/${deleted.folderId}/view`);
 };
 
+const getUpdate = (req, res) => {
+  res.render('update/update', {
+    title: 'Rename',
+    links,
+    fileId: req.params.fileId,
+  });
+};
+
+const nameUpdate = [
+  validateFolder,
+  async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.render('errors/page', { links, errors: errors.array() });
+    }
+    const folderId = Number(req.params.fileId);
+    const { folder } = matchedData(req);
+    const update = await query.updateFolder({
+      folderId,
+      userId: req.user.id,
+      name: folder,
+    });
+    return res.redirect(`/drive/${update.parentId}/view`);
+  },
+];
+
 export {
   getUpload,
   postFolder,
@@ -89,4 +115,6 @@ export {
   download,
   deleteFolder,
   deleteFile,
+  getUpdate,
+  nameUpdate,
 };

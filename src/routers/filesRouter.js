@@ -17,4 +17,9 @@ filesRouter.post('/:fileId/download', files.download);
 filesRouter.post('/:folderId/delete', files.deleteFolder);
 
 filesRouter.post('/:fileId/delete_f', files.deleteFile);
+
+filesRouter.get('/:fileId/update', files.getUpdate);
+
+filesRouter.post('/:fileId/update', files.nameUpdate);
+
 export default filesRouter;

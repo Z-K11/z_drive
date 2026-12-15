@@ -63,6 +63,16 @@ const deleteFile = async (fileId, userId) => {
   return deleted;
 };
 
+const updateFolder = async (data) => {
+  const updatedFolder = await prisma.folder.update({
+    where: { id: data.folderId, userId: data.userId },
+    data: {
+      name: data.name,
+    },
+  });
+  return updatedFolder;
+};
+
 export {
   getCurrent,
   createFolder,
@@ -72,4 +82,5 @@ export {
   findChildUrls,
   deleteFolders,
   deleteFile,
+  updateFolder,
 };

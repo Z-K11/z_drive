@@ -46,11 +46,13 @@ input {
   font-weight: normal;
 }
 .file,
-.folderDeletion {
+.folderDeletion,
+.folder {
   display: flex;
   justify-content: space-between;
 }
-.fileActions {
+.fileActions,
+.folderActions {
   display: flex;
   gap: 2rem;
 }
